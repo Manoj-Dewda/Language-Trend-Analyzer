@@ -7,6 +7,8 @@ or fading? Language Trend Analyzer processes the raw responses of ten Stack
 Overflow Developer Surveys (2017–2026, 695,013 responses) into year-by-year
 popularity curves and shows them in an interactive JavaScript dashboard.
 
+**Live site:** https://manoj-dewda.github.io/Language-Trend-Analyzer/
+
 **Stack:** JavaScript (ES modules) · Chart.js · HTML/CSS · Python + pandas (data
 pipeline) · Node test runner · pytest · GitHub Actions
 
@@ -117,10 +119,9 @@ the committed dataset.
 
 ## Deployment
 
-`site/` is a plain static site with no build step. Deploy it on Netlify or
-Vercel with the root directory set to `site`, or on GitHub Pages with the
-`actions/upload-pages-artifact` and `actions/deploy-pages` actions pointed at
-`site/`.
+The CI workflow deploys `site/` to GitHub Pages on every push to `main`, after
+the tests pass. It's a plain static site with no build step, so it also works on
+Netlify or Vercel with the root directory set to `site`.
 
 ## Data and licence
 
