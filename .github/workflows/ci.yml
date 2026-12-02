@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt -r requirements-dev.txt
+      - run: python -m pytest -q
+
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Unit tests for trend calculations
+        working-directory: site
+        run: node --test
+      - name: Dataset is valid JSON with the expected shape
+        run: |
+          node -e '
+            const d = require("./site/data/languages.json");
+            if (!d.years.length || !d.languages.length) throw new Error("empty dataset");
+            for (const l of d.languages)
+              if (l.used.length !== d.years.length) throw new Error(`bad row: ${l.name}`);
+            console.log(`${d.languages.length} languages, ${d.years[0]}-${d.years.at(-1)}`);
+          '
+

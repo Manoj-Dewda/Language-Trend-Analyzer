@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Language Trend Analyzer</title>
+  <meta name="description" content="Year-by-year popularity of programming languages from the Stack Overflow Developer Survey.">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="wrap header">
+    <div>
+      <h1>Language Trend Analyzer</h1>
+      <p class="lede">
+        Which programming languages are developers using, and which are rising or fading?
+        Computed from <strong id="total-responses">…</strong> responses to the
+        Stack Overflow Developer Survey, <span id="year-span">…</span>.
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="kpis" aria-label="Headline numbers" id="kpis"></section>
+
+    <section class="card" aria-labelledby="trend-title">
+      <div class="card-head">
+        <div>
+          <h2 id="trend-title">Popularity over time</h2>
+          <p class="hint" id="trend-hint">Share of respondents who used each language in the past year.</p>
+        </div>
+        <div class="segmented" role="radiogroup" aria-label="Metric">
+          <button type="button" role="radio" aria-checked="true" data-metric="used">Used</button>
+          <button type="button" role="radio" aria-checked="false" data-metric="wanted">Want to use</button>
+        </div>
+      </div>
+      <div class="picker">
+        <label class="sr-only" for="lang-search">Add a language</label>
+        <input id="lang-search" list="lang-options" placeholder="Add a language…" autocomplete="off">
+        <datalist id="lang-options"></datalist>
+        <div id="chips" class="chips" aria-label="Selected languages"></div>
+      </div>
+      <p class="hint note">Gaps mean a language wasn’t an answer option that year. In 2025 and 2026 far fewer people answered the language question (about 32k and 14k, vs 37–88k in earlier years), so the jumps in those years partly reflect a different sample.</p>
+      <div class="chart-box tall"><canvas id="trend-chart" role="img" aria-label="Line chart of language share by year"></canvas></div>
+    </section>
+
+    <section class="card" aria-labelledby="movers-title">
+      <div class="card-head">
+        <div>
+          <h2 id="movers-title">Risers and fallers</h2>
+          <p class="hint">Change in share of respondents, in percentage points. Languages added to the survey later are measured from their first year.</p>
+        </div>
+        <div class="range">
+          <label>From <select id="from-year"></select></label>
+          <label>to <select id="to-year"></select></label>
+        </div>
+      </div>
+      <div class="chart-box tall"><canvas id="movers-chart" role="img" aria-label="Bar chart of the biggest changes in share"></canvas></div>
+    </section>
+
+    <div class="two-col">
+      <section class="card" aria-labelledby="snapshot-title">
+        <div class="card-head">
+          <div>
+            <h2 id="snapshot-title">Top languages in <span id="snapshot-year-label"></span></h2>
+            <p class="hint">Share who used it vs share who want to use it next year.</p>
+          </div>
+          <label class="range">Year <select id="snapshot-year"></select></label>
+        </div>
+        <div class="chart-box xtall"><canvas id="snapshot-chart" role="img" aria-label="Bar chart of the top languages in the selected year"></canvas></div>
+      </section>
+
+      <section class="card" aria-labelledby="gap-title">
+        <div class="card-head">
+          <div>
+            <h2 id="gap-title">Desire gap</h2>
+            <p class="hint">“Want to use” minus “used”, same year. Positive: more developers want it than use it.</p>
+          </div>
+        </div>
+        <ol id="gap-list" class="gap-list"></ol>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="table-title">
+      <div class="card-head">
+        <h2 id="table-title">All languages</h2>
+        <label class="range"><span class="sr-only">Filter languages</span><input id="table-filter" placeholder="Filter…"></label>
+      </div>
+      <div class="table-scroll">
+        <table id="lang-table">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>
+      Data: <a href="https://survey.stackoverflow.co/">Stack Overflow Developer Survey</a> <span class="year-span"></span>,
+      raw responses from <a href="https://github.com/StackExchange/Survey">StackExchange/Survey</a>,
+      licensed under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>.
+      Aggregated by <code>pipeline/build_dataset.py</code>. Survey samples change every year, so treat small year-to-year moves with care.
+    </p>
+  </footer>
+  <noscript><p class="wrap">This dashboard needs JavaScript.</p></noscript>
+</body>
+</html>
